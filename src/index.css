@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Layer 1: Primitive Tokens — Official VDE Client Logo Palette (Warm Alabaster & Carbon Obsidian) */
+  --color-obsidian: #1A1918;
+  --color-obsidian-hover: #2C2A28;
+  --color-canvas: #F2F5F4;        /* Exact cool neutral gray canvas matching Landing Page */
+  --color-surface: #FFFFFF;       /* Crisp white card surface */
+  --color-pill-muted: #E6E2DA;    /* Muted warm stone pill & track surface */
+  --color-text-primary: #1A1918;  /* Exact deep carbon charcoal from client logo bars */
+  --color-text-secondary: #6E6A63;/* Warm stone grey for secondary labels */
+  --color-border-subtle: rgba(26, 25, 24, 0.09);
+
+  /* Spectrum Accents (Harmonized with Warm Alabaster & Carbon Obsidian) */
+  --spectrum-emerald: #22C55E;
+  --spectrum-amber: #F97316;
+  --spectrum-coral: #EF4444;
+}
+
+@layer base {
+  body {
+    background-color: #F2F5F4;
+    color: #1A1918;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, th, td, button, input, select, textarea {
+    letter-spacing: 0em;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bento-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(17, 19, 21, 0.08);
+    border-radius: 0.75rem; /* rounded-xl = 12px */
+  }
+
+  .dotted-leader {
+    flex: 1;
+    border-bottom: 1.5px dotted #C8C2B8;
+    margin: 0 12px;
+    transform: translateY(-3px);
+  }
+
+  .watermark-diagonal {
+    background-image: repeating-linear-gradient(
+      -32deg,
+      rgba(26, 25, 24, 0.04) 0px,
+      rgba(26, 25, 24, 0.04) 26px,
+      transparent 26px,
+      transparent 112px
+    );
+  }
+
+  /* Seamless Inverted Concave Corners for Liquid Active Sidebar Tab */
+  .sidebar-active-tab {
+    position: relative;
+    background-color: var(--color-canvas);
+    color: #111315;
+    border-top-left-radius: 1rem;
+    border-bottom-left-radius: 1rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .sidebar-active-tab::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -16px;
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border-bottom-right-radius: 16px;
+    box-shadow: 6px 6px 0 6px var(--color-canvas);
+    pointer-events: none;
+  }
+
+  .sidebar-active-tab::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -16px;
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border-top-right-radius: 16px;
+    box-shadow: 6px -6px 0 6px var(--color-canvas);
+    pointer-events: none;
+  }
+}
